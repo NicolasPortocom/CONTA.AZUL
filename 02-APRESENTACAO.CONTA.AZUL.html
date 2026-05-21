@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra o Conta Azul - Transforme sua Gestão</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FF6B35 0%, #004E98 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-primary {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Cards Interativos */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .benefit-card:hover::before {
+            left: 100%;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .benefit-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            color: #004E98;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Seção de Vídeos */
+        .video-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .video-section h2 {
+            text-align: center;
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .video-section .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, #FF6B35 0%, #004E98 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-card::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .video-card:hover::after {
+            opacity: 0.3;
+        }
+
+        .video-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        .video-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .video-card p {
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .video-duration {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        /* Quiz Interativo */
+        .quiz-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .quiz-section h2 {
+            text-align: center;
+            color: #FF6B35;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .quiz-question {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: #FF6B35;
+            background: #fff5f2;
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .quiz-option.wrong {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #FF6B35 0%, #004E98 100%);
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .quiz-result h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Animações */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating Elements */
+        .floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff6b6b;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: #ff6b6b;
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>🚀 Chegou a hora de transformar sua gestão!</h1>
+            <p>Descubra como o Conta Azul vai simplificar sua vida e turbinar seus resultados</p>
+            <button class="cta-primary" onclick="scrollToVideos()">Quero conhecer agora!</button>
+        </div>
+
+        <!-- Benefits Cards -->
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Economia de Tempo</h3>
+                <p>Automatize tarefas repetitivas e ganhe até 15 horas por semana</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Controle Financeiro</h3>
+                <p>Saiba exatamente para onde vai cada centavo do seu dinheiro</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <h3>Relatórios Inteligentes</h3>
+                <p>Tome decisões baseadas em dados reais, não em achismos</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <h3>Acesse de Qualquer Lugar</h3>
+                <p>Gestão completa na palma da mão, 24/7</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔒</div>
+                <h3>Segurança Total</h3>
+                <p>Seus dados protegidos com a melhor tecnologia</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3>Foco no Crescimento</h3>
+                <p>Menos burocracia, mais tempo para crescer seu negócio</p>
+            </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-section" id="videosSection">
+            <h2>📺 Veja como é fácil usar!</h2>
+            <p class="subtitle">Clique nos cards para assistir os vídeos rápidos</p>
+            
+            <div class="video-grid">
+                <div class="video-card" onclick="openYouTubeVideo('X2K-fs1fUKY')">
+                    <h3>Primeiros Passos</h3>
+                    <p>Conheça o Conta Azul PRO</p>
+                    <span class="video-duration">⏱️ Tutorial completo</span>
+                </div>
+                <div class="video-card" onclick="openYouTubeVideo('L0I8Nj3gHMw')">
+                    <h3>Recursos Essenciais</h3>
+                    <p>Descubra as funcionalidades que vão revolucionar sua gestão</p>
+                    <span class="video-duration">⏱️ Guia prático</span>
+                </div>
+                <div class="video-card" onclick="openYouTubeVideo('dT5a3LY183I')">
+                    <h3>Dicas de Especialista</h3>
+                    <p>Venda mais com menos burocracia</p>
+                    <span class="video-duration">⏱️ Acelere seu domínio</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interativo -->
+        <div class="quiz-section">
+            <h2>🎮 Teste seu conhecimento!</h2>
+            <p class="subtitle" style="text-align: center; color: #666; margin-bottom: 30px;">
+                Responda e descubra como o Conta Azul pode ajudar você
+            </p>
+            
+            <div class="quiz-question" id="question1">
+                <h3>Quanto tempo você perde por semana com tarefas administrativas?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="answerQuiz(1, this, true)">
+                        Mais de 10 horas - e isso está me sufocando! 😰
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(1, this, true)">
+                        Entre 5 e 10 horas - poderia usar esse tempo melhor 🤔
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(1, this, true)">
+                        Menos de 5 horas - mas ainda é muito! ⏰
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="question2" style="display: none;">
+                <h3>Qual sua maior dificuldade na gestão do negócio?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="answerQuiz(2, this, true)">
+                        Não sei exatamente qual é meu lucro real 💸
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(2, this, true)">
+                        Perco muito tempo com planilhas e papelada 📑
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(2, this, true)">
+                        Não consigo acompanhar tudo de perto 🔍
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-question" id="question3" style="display: none;">
+                <h3>O que faria você adotar um novo sistema hoje?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="answerQuiz(3, this, true)">
+                        Se for realmente fácil de usar 👍
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(3, this, true)">
+                        Se me der resultados visíveis rápido 📈
+                    </div>
+                    <div class="quiz-option" onclick="answerQuiz(3, this, true)">
+                        Se economizar meu tempo e dinheiro 💎
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <h3>🎉 Perfeito!</h3>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    O Conta Azul foi feito exatamente para resolver TODOS esses desafios!
+                </p>
+                <p style="font-size: 1em;">
+                    ✅ Interface super intuitiva<br>
+                    ✅ Resultados desde o primeiro dia<br>
+                    ✅ Economia garantida de tempo e recursos
+                </p>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="final-cta">
+            <h2>💡 Pronto para dar o próximo passo?</h2>
+            <p>Junte-se a milhares de empresas que já transformaram sua gestão!</p>
+            <button class="cta-primary" onclick="showContactMessage()">Quero começar agora!</button>
+        </div>
+    </div>
+
+    <!-- Floating Button -->
+    <div class="floating" onclick="scrollToVideos()" title="Ver vídeos">
+        ▶️
+    </div>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Scroll suave
+        function scrollToVideos() {
+            document.getElementById('videosSection').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Abrir vídeo diretamente no YouTube (nova função)
+        function openYouTubeVideo(videoId) {
+            window.open('https://www.youtube.com/watch?v=' + videoId, '_blank');
+        }
+
+        // Quiz
+        let currentQuestion = 1;
+
+        function answerQuiz(questionNum, element, isCorrect) {
+            // Marca a resposta
+            element.classList.add('correct');
+            
+            // Desabilita outras opções
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            // Próxima pergunta ou resultado
+            setTimeout(() => {
+                if (currentQuestion < 3) {
+                    document.getElementById('question' + currentQuestion).style.display = 'none';
+                    currentQuestion++;
+                    document.getElementById('question' + currentQuestion).style.display = 'block';
+                } else {
+                    document.getElementById('question3').style.display = 'none';
+                    document.getElementById('quizResult').style.display = 'block';
+                }
+            }, 800);
+        }
+
+        function showContactMessage() {
+            alert('🎉 Excelente decisão!\n\nEntre em contato com nosso time para começar sua jornada com o Conta Azul.\n\nA Portocom vai te ajudar a dar esse grande passo! 🚀');
+        }
+
+        // Animação de entrada dos cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card, .video-card').forEach((card) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
